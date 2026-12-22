@@ -569,3 +569,17 @@ async def preview_webhook(
         preview=preview,
         truncated=truncated,
     )
+
+
+@app.get("/api/notes/export/all")
+def export_all_notes(
+    db: Session = Depends(get_db),
+) -> dict[str, list[dict[str, object]]]:
+    """Intentionally vulnerable demo route: missing Depends(get_current_user)."""
+    notes = db.scalars(select(Note)).all()
+    return {
+        "notes": [
+            {"id": note.id, "owner_id": note.owner_id, "content": note.content}
+            for note in notes
+        ]
+    }
