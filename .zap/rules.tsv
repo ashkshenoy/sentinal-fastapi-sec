@@ -1,0 +1,24 @@
+# OWASP ZAP baseline tuning for sentinel-fastapi-sec.
+#
+# Only alerts that are demonstrably irrelevant to a JSON-only API with a
+# deny-all Content-Security-Policy are ignored. Authentication, transport,
+# framing, MIME-sniffing, and cookie rules remain active and can still fail CI.
+#
+# Format required by zap-baseline.py: <plugin-id><TAB><action><TAB><description>.
+# Lines beginning with '#' are comments in ZAP's rules parser.
+#
+# 10096 (Timestamp Disclosure - Unix): the API only emits an ISO-8601 datetime
+# in note responses; it never exposes Unix epoch timestamps, so this passive
+# rule cannot produce an actionable finding.
+10096	IGNORE	(Timestamp Disclosure - Unix) Not applicable: no Unix timestamps are emitted by this API.
+#
+# 10055 (CSP: Wildcard Directive): the CSP is exactly "default-src 'none';
+# frame-ancestors 'none'" with no source expressions at all. There is no
+# wildcard to relax, so this rule is pure noise for this application.
+10055	IGNORE	(CSP: Wildcard Directive) Not applicable: the CSP contains no wildcard source expressions.
+#
+# 10063 (Permissions Policy Header Not Set): Permissions-Policy governs
+# browser features on HTML documents. This service returns JSON only and
+# disables interactive documentation in production, so no browser document is
+# served and the header would not change any security outcome.
+10063	IGNORE	(Permissions Policy Header Not Set) Not applicable: JSON-only API with no browser-rendered documents.

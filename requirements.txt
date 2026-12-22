@@ -1,0 +1,11 @@
+# Runtime application dependencies
+fastapi==0.168.1
+uvicorn==0.57.0
+SQLAlchemy==2.1.10
+pydantic==2.14.4
+PyJWT==2.15.1
+bcrypt==5.1.0
+httpx==0.29.0
+
+# Test dependencies (also used by the SAST job in CI)
+pytest==9.2.0

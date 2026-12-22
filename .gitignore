@@ -1,0 +1,27 @@
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets and runtime artifacts
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+results.sarif
+local-run/
+*.log
+.edge-profile/
+
+# Editors and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

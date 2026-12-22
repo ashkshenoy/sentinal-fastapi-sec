@@ -1,0 +1,21 @@
+# Keep the build context limited to the Dockerfile's runtime inputs.
+.git
+.gitignore
+.dockerignore
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.env
+.env.*
+results.sarif
+*.db
+*.sqlite
+*.sqlite3
+tests
+tools
+.semgrep
+.zap
+.github
+SECURITY_DESIGN.md

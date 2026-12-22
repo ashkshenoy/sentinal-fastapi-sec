@@ -1,0 +1,63 @@
+rules:
+  - id: fastapi-missing-auth
+    languages:
+      - python
+    severity: ERROR
+    message: >-
+      FastAPI handler $FUNC for $METHOD $PATH is missing
+      Depends(get_current_user) in its signature. Routes under /api/notes and
+      /api/webhooks must require an authenticated user, and notes handlers must
+      also enforce note.owner_id == current_user.id.
+    metadata:
+      category: security
+      cwe:
+        - "CWE-306: Missing Authentication for Critical Function"
+      owasp:
+        - "A01:2021 - Broken Access Control"
+        - "A07:2021 - Identification and Authentication Failures"
+      confidence: HIGH
+      likelihood: HIGH
+      impact: HIGH
+      references:
+        - https://owasp.org/Top10/A01_2021-Broken_Access_Control/
+        - https://fastapi.tiangolo.com/tutorial/security/
+    paths:
+      include:
+        - app/main.py
+    patterns:
+      # Any sync or async handler decorated with @app.get/post/put/delete.
+      # The path regex below restricts this rule to the protected API prefixes.
+      - pattern-either:
+          - pattern: |
+              @$APP.$METHOD("$PATH", ...)
+              def $FUNC(...):
+                  ...
+          - pattern: |
+              @$APP.$METHOD("$PATH", ...)
+              async def $FUNC(...):
+                  ...
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(get|post|put|delete)$
+      - metavariable-regex:
+          metavariable: $PATH
+          regex: ^/api/(notes|webhooks)(/|$)
+      # Exclude handlers whose function signature contains the auth dependency,
+      # with or without a type annotation.  This is a signature check: a call
+      # hidden in the function body does not satisfy the route guard.
+      - pattern-not: |
+          @$APP.$METHOD("$PATH", ...)
+          def $FUNC(..., $USER: $TYPE = Depends(get_current_user), ...):
+              ...
+      - pattern-not: |
+          @$APP.$METHOD("$PATH", ...)
+          async def $FUNC(..., $USER: $TYPE = Depends(get_current_user), ...):
+              ...
+      - pattern-not: |
+          @$APP.$METHOD("$PATH", ...)
+          def $FUNC(..., $USER = Depends(get_current_user), ...):
+              ...
+      - pattern-not: |
+          @$APP.$METHOD("$PATH", ...)
+          async def $FUNC(..., $USER = Depends(get_current_user), ...):
+              ...
