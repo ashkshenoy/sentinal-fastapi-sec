@@ -239,10 +239,11 @@ Selected pipeline details:
 ### ZAP baseline
 
 ZAP is left strict for authentication, transport, framing, MIME-sniffing, and
-cookie checks. Only three alerts are ignored in `.zap/rules.tsv`:
+cookie checks. Only four alerts are ignored in `.zap/rules.tsv`:
 
 | Rule | Why it is ignored |
 | --- | --- |
+| `10049` Non-Storable Content | Every API response is intentionally `Cache-Control: no-store`; the warning is raised on expected root/sitemap 404s, and making them cacheable would be undesirable |
 | `10096` Timestamp Disclosure - Unix | Responses expose an ISO-8601 `created_at`, not Unix epoch timestamps; the rule has nothing actionable to find |
 | `10055` CSP: Wildcard Directive | The policy is exactly `default-src 'none'; frame-ancestors 'none'`; there is no wildcard source expression |
 | `10063` Permissions Policy Header Not Set | Permissions-Policy governs browser document features; this API serves JSON only and disables docs in production |

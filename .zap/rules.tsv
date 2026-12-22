@@ -7,6 +7,12 @@
 # Format required by zap-baseline.py: <plugin-id><TAB><action><TAB><description>.
 # Lines beginning with '#' are comments in ZAP's rules parser.
 #
+# 10049 (Non-Storable Content): every API response intentionally carries
+# Cache-Control: no-store. ZAP reports this warning on the expected root and
+# sitemap 404s discovered during spidering; making those responses cacheable
+# would weaken the API, so this warning is not actionable here.
+10049	IGNORE	(Non-Storable Content) Intentional: API responses are no-store, including non-application 404s.
+#
 # 10096 (Timestamp Disclosure - Unix): the API only emits an ISO-8601 datetime
 # in note responses; it never exposes Unix epoch timestamps, so this passive
 # rule cannot produce an actionable finding.

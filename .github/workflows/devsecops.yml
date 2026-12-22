@@ -182,7 +182,9 @@ jobs:
           rules_file_name: .zap/rules.tsv
           fail_action: true
           allow_issue_writing: false
-          artifact_name: zap-baseline
+          # v0.12.0 uploads reports through the legacy artifact API. Keep the
+          # artifact name simple and hyphen-free to avoid name-validation failures.
+          artifact_name: zapbaseline
 
       - name: Enforce custom audit result
         if: always()
