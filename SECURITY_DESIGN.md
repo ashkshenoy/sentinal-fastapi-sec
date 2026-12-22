@@ -222,9 +222,13 @@ Selected pipeline details:
   no available fix; fixable HIGH/CRITICAL findings still fail.
 * The DAST job waits up to 60 seconds for `/health`, runs the custom audit,
   uploads `results.sarif` with `github/codeql-action/upload-sarif@v3`, runs
-  `zaproxy/action-baseline@v0.12.0` with `.zap/rules.tsv`, and explicitly fails the
+  `zaproxy/action-baseline@v0.15.0` with `.zap/rules.tsv`, and explicitly fails the
   job if the custom audit did not succeed even when ZAP passes. The audit step
   uses `continue-on-error` only so both the SARIF upload and ZAP still execute.
+  The ZAP action is pinned at v0.15.0 rather than the original v0.12.0 target
+  because v0.12.0 bundles a deprecated artifact-upload client that GitHub now
+  rejects with HTTP 400; v0.14.0 replaced that dependency and v0.15.0 is the
+  current release with the same action interface.
 * Branch protection is required to turn red checks into a merge block. Configure
   a ruleset/branch protection rule for `main` that requires the four job names
   shown in the workflow and disables bypass. Without that repository setting,
