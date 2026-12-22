@@ -16,6 +16,10 @@ The repository is a portfolio/demo target, not a production identity system.
 The residual risks section below lists the controls that are intentionally out
 of scope so the demo is not mistaken for a complete internet-facing service.
 
+For the point-in-time record of the local run, GitHub Actions history, corrective
+changes, branch protection, and blocked vulnerable PR, see
+[VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+
 ## Architecture and trust boundaries
 
 ```text
